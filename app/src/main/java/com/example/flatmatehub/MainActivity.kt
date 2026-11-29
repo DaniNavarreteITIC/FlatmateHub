@@ -18,8 +18,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
+
 import com.google.android.material.floatingactionbutton.FloatingActionButton
-import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 
 /**
  * Activitat principal de Flatmate Hub després d'iniciar sessió i accedir a un pis.
@@ -46,7 +46,7 @@ class MainActivity : AppCompatActivity() {
         configurarRecyclerView()
 
         // Botó flotant + -> obre la pantalla per crear una tasca o despesa
-        homeView.findViewById<ExtendedFloatingActionButton>(R.id.fab_add_item).setOnClickListener {
+        homeView.findViewById<FloatingActionButton>(R.id.fab_add_item).setOnClickListener {
             startActivity(Intent(this, CreateItemActivity::class.java))
         }
     }
