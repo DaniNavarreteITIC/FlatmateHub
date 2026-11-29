@@ -2,7 +2,6 @@ package com.example.flatmatehub
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Patterns
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,22 +10,17 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 
 /**
  * Fragment para registrar una cuenta nueva en la app.
- * Recoge los datos del usuario, valida que estén bien rellenos y coincidan las contraseñas,
- * y si todo va bien guarda el usuario en [FlatmateRepository] y pasa a [BienvenidaFlatmate].
+ * Observa los [androidx.lifecycle.LiveData] de [RegisterViewModel] para mostrar
+ * errores de validación en tiempo real y navegar a [BienvenidaFlatmate] al completarse.
  */
 class RegisterFragment : Fragment() {
 
-    /**
-     * Infla el diseño del formulario de registro (`fragment_register`).
-     *
-     * @param inflater Objeto para convertir el XML en vista.
-     * @param container Contenedor padre donde se muestra el fragment.
-     * @param savedInstanceState Estado anterior guardado si lo hubiera.
-     * @return La vista ya inflada del fragment.
-     */
+    private val viewModel: RegisterViewModel by viewModels()
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -35,14 +29,6 @@ class RegisterFragment : Fragment() {
         return inflater.inflate(R.layout.fragment_register, container, false)
     }
 
-    /**
-     * Prepara los campos del formulario, el enlace para volver al login y el botón de registro.
-     * Revisa que no haya campos vacíos, que el email tenga formato válido, que la clave tenga
-     * al menos 4 caracteres y que ambas contraseñas sean iguales antes de crear la cuenta.
-     *
-     * @param view Vista raíz del fragment ya creada.
-     * @param savedInstanceState Estado anterior guardado si lo hubiera.
-     */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -55,6 +41,38 @@ class RegisterFragment : Fragment() {
         val btnDoRegister = view.findViewById<Button>(R.id.btn_do_register)
         val tvGoLogin = view.findViewById<TextView>(R.id.tv_go_login)
 
+        viewModel.nameError.observe(viewLifecycleOwner) { errorResId ->
+            etName.error = errorResId?.let { getString(it) }
+        }
+
+        viewModel.surnameError.observe(viewLifecycleOwner) { errorResId ->
+            etSurname.error = errorResId?.let { getString(it) }
+        }
+
+        viewModel.phoneError.observe(viewLifecycleOwner) { errorResId ->
+            etPhone.error = errorResId?.let { getString(it) }
+        }
+
+        viewModel.emailError.observe(viewLifecycleOwner) { errorResId ->
+            etEmail.error = errorResId?.let { getString(it) }
+        }
+
+        viewModel.passwordError.observe(viewLifecycleOwner) { errorResId ->
+            etPassword.error = errorResId?.let { getString(it) }
+        }
+
+        viewModel.repeatPasswordError.observe(viewLifecycleOwner) { errorResId ->
+            etPasswordRepeat.error = errorResId?.let { getString(it) }
+        }
+
+        viewModel.usuarioRegistrado.observe(viewLifecycleOwner) { nuevoUsuario ->
+            if (nuevoUsuario != null) {
+                Toast.makeText(requireContext(), "Cuenta creada para ${nuevoUsuario.nombre}", Toast.LENGTH_SHORT).show()
+                startActivity(Intent(requireContext(), BienvenidaFlatmate::class.java))
+                requireActivity().finish()
+            }
+        }
+
         tvGoLogin.setOnClickListener {
             parentFragmentManager.beginTransaction()
                 .replace(R.id.fragment_container, LoginFragment())
@@ -62,37 +80,14 @@ class RegisterFragment : Fragment() {
         }
 
         btnDoRegister.setOnClickListener {
-            val nombre = etName.text.toString().trim()
-            val apellidos = etSurname.text.toString().trim()
-            val telefono = etPhone.text.toString().trim()
-            val email = etEmail.text.toString().trim()
-            val password = etPassword.text.toString()
-            val passwordRepeat = etPasswordRepeat.text.toString()
-
-            when {
-                nombre.isEmpty() || apellidos.isEmpty() || telefono.isEmpty() || email.isEmpty() || password.isEmpty() -> {
-                    Toast.makeText(requireContext(), "Completa todos los campos", Toast.LENGTH_SHORT).show()
-                }
-                !Patterns.EMAIL_ADDRESS.matcher(email).matches() -> {
-                    etEmail.error = "Introduce un correo válido"
-                }
-                password.length < 4 -> {
-                    etPassword.error = "Mínimo 4 caracteres"
-                }
-                password != passwordRepeat -> {
-                    etPasswordRepeat.error = "Las contraseñas no coinciden"
-                }
-                else -> {
-                    val nuevoUsuario = FlatmateRepository.registrarUsuario("$nombre $apellidos", email, password)
-                    if (nuevoUsuario != null) {
-                        Toast.makeText(requireContext(), "Cuenta creada para $nombre", Toast.LENGTH_SHORT).show()
-                        startActivity(Intent(requireContext(), BienvenidaFlatmate::class.java))
-                        requireActivity().finish()
-                    } else {
-                        etEmail.error = "Este correo ya está registrado"
-                    }
-                }
-            }
+            viewModel.registrarUsuario(
+                nombre = etName.text.toString(),
+                apellidos = etSurname.text.toString(),
+                telefono = etPhone.text.toString(),
+                email = etEmail.text.toString(),
+                password = etPassword.text.toString(),
+                passwordRepeat = etPasswordRepeat.text.toString()
+            )
         }
     }
 }

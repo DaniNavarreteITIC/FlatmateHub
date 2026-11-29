@@ -6,7 +6,7 @@ plugins {
 android {
     namespace = "com.example.flatmatehub"
     compileSdk {
-        version = release(37)
+        version = release(  37)
     }
 
     defaultConfig {
