@@ -2,6 +2,9 @@ $dokka.format:html-v1
 $dokka.linkExtension:html
 $dokka.location:com.example.flatmatehub////PointingToDeclaration/app/com.example.flatmatehub/index.html
 $dokka.location:com.example.flatmatehub//aTextoCorto/java.util.Date#/PointingToDeclaration/app/com.example.flatmatehub/a-texto-corto.html
+$dokka.location:com.example.flatmatehub//esEmailValido/kotlin.String#/PointingToDeclaration/app/com.example.flatmatehub/es-email-valido.html
+$dokka.location:com.example.flatmatehub//esPasswordValida/kotlin.String#/PointingToDeclaration/app/com.example.flatmatehub/es-password-valida.html
+$dokka.location:com.example.flatmatehub//esTelefonoValido/kotlin.String#/PointingToDeclaration/app/com.example.flatmatehub/es-telefono-valido.html
 $dokka.location:com.example.flatmatehub/AuthActivity///PointingToDeclaration/app/com.example.flatmatehub/-auth-activity/index.html
 $dokka.location:com.example.flatmatehub/AuthActivity/AuthActivity/#/PointingToDeclaration/app/com.example.flatmatehub/-auth-activity/-auth-activity.html
 $dokka.location:com.example.flatmatehub/BienvenidaFlatmate///PointingToDeclaration/app/com.example.flatmatehub/-bienvenida-flatmate/index.html
@@ -59,6 +62,13 @@ $dokka.location:com.example.flatmatehub/LoginFragment///PointingToDeclaration/a
 $dokka.location:com.example.flatmatehub/LoginFragment/LoginFragment/#/PointingToDeclaration/app/com.example.flatmatehub/-login-fragment/-login-fragment.html
 $dokka.location:com.example.flatmatehub/LoginFragment/onCreateView/#android.view.LayoutInflater#android.view.ViewGroup?#android.os.Bundle?/PointingToDeclaration/app/com.example.flatmatehub/-login-fragment/on-create-view.html
 $dokka.location:com.example.flatmatehub/LoginFragment/onViewCreated/#android.view.View#android.os.Bundle?/PointingToDeclaration/app/com.example.flatmatehub/-login-fragment/on-view-created.html
+$dokka.location:com.example.flatmatehub/LoginViewModel///PointingToDeclaration/app/com.example.flatmatehub/-login-view-model/index.html
+$dokka.location:com.example.flatmatehub/LoginViewModel/LoginViewModel/#/PointingToDeclaration/app/com.example.flatmatehub/-login-view-model/-login-view-model.html
+$dokka.location:com.example.flatmatehub/LoginViewModel/emailError/#/PointingToDeclaration/app/com.example.flatmatehub/-login-view-model/email-error.html
+$dokka.location:com.example.flatmatehub/LoginViewModel/iniciarSesion/#kotlin.String#kotlin.String/PointingToDeclaration/app/com.example.flatmatehub/-login-view-model/iniciar-sesion.html
+$dokka.location:com.example.flatmatehub/LoginViewModel/loginErrorGeneral/#/PointingToDeclaration/app/com.example.flatmatehub/-login-view-model/login-error-general.html
+$dokka.location:com.example.flatmatehub/LoginViewModel/passwordError/#/PointingToDeclaration/app/com.example.flatmatehub/-login-view-model/password-error.html
+$dokka.location:com.example.flatmatehub/LoginViewModel/usuarioAutenticado/#/PointingToDeclaration/app/com.example.flatmatehub/-login-view-model/usuario-autenticado.html
 $dokka.location:com.example.flatmatehub/MainActivity///PointingToDeclaration/app/com.example.flatmatehub/-main-activity/index.html
 $dokka.location:com.example.flatmatehub/MainActivity/MainActivity/#/PointingToDeclaration/app/com.example.flatmatehub/-main-activity/-main-activity.html
 $dokka.location:com.example.flatmatehub/Piso///PointingToDeclaration/app/com.example.flatmatehub/-piso/index.html
@@ -71,6 +81,16 @@ $dokka.location:com.example.flatmatehub/RegisterFragment///PointingToDeclaration
 $dokka.location:com.example.flatmatehub/RegisterFragment/RegisterFragment/#/PointingToDeclaration/app/com.example.flatmatehub/-register-fragment/-register-fragment.html
 $dokka.location:com.example.flatmatehub/RegisterFragment/onCreateView/#android.view.LayoutInflater#android.view.ViewGroup?#android.os.Bundle?/PointingToDeclaration/app/com.example.flatmatehub/-register-fragment/on-create-view.html
 $dokka.location:com.example.flatmatehub/RegisterFragment/onViewCreated/#android.view.View#android.os.Bundle?/PointingToDeclaration/app/com.example.flatmatehub/-register-fragment/on-view-created.html
+$dokka.location:com.example.flatmatehub/RegisterViewModel///PointingToDeclaration/app/com.example.flatmatehub/-register-view-model/index.html
+$dokka.location:com.example.flatmatehub/RegisterViewModel/RegisterViewModel/#/PointingToDeclaration/app/com.example.flatmatehub/-register-view-model/-register-view-model.html
+$dokka.location:com.example.flatmatehub/RegisterViewModel/emailError/#/PointingToDeclaration/app/com.example.flatmatehub/-register-view-model/email-error.html
+$dokka.location:com.example.flatmatehub/RegisterViewModel/nameError/#/PointingToDeclaration/app/com.example.flatmatehub/-register-view-model/name-error.html
+$dokka.location:com.example.flatmatehub/RegisterViewModel/passwordError/#/PointingToDeclaration/app/com.example.flatmatehub/-register-view-model/password-error.html
+$dokka.location:com.example.flatmatehub/RegisterViewModel/phoneError/#/PointingToDeclaration/app/com.example.flatmatehub/-register-view-model/phone-error.html
+$dokka.location:com.example.flatmatehub/RegisterViewModel/registrarUsuario/#kotlin.String#kotlin.String#kotlin.String#kotlin.String#kotlin.String#kotlin.String/PointingToDeclaration/app/com.example.flatmatehub/-register-view-model/registrar-usuario.html
+$dokka.location:com.example.flatmatehub/RegisterViewModel/repeatPasswordError/#/PointingToDeclaration/app/com.example.flatmatehub/-register-view-model/repeat-password-error.html
+$dokka.location:com.example.flatmatehub/RegisterViewModel/surnameError/#/PointingToDeclaration/app/com.example.flatmatehub/-register-view-model/surname-error.html
+$dokka.location:com.example.flatmatehub/RegisterViewModel/usuarioRegistrado/#/PointingToDeclaration/app/com.example.flatmatehub/-register-view-model/usuario-registrado.html
 $dokka.location:com.example.flatmatehub/SettingsActivity///PointingToDeclaration/app/com.example.flatmatehub/-settings-activity/index.html
 $dokka.location:com.example.flatmatehub/SettingsActivity/SettingsActivity/#/PointingToDeclaration/app/com.example.flatmatehub/-settings-activity/-settings-activity.html
 $dokka.location:com.example.flatmatehub/SplashActivity///PointingToDeclaration/app/com.example.flatmatehub/-splash-activity/index.html
