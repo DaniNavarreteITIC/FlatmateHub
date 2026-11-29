@@ -83,4 +83,11 @@
     <string name="sample_task_desc">Pasar fregona y limpiar encimera</string>
     <string name="sample_task_assignee">Alex</string>
     <string name="btn_add_short">Añadir</string>
+    <string name="error_empty_field">Este campo es obligatorio</string>
+    <string name="error_invalid_email">Introduce un correo electrónico válido</string>
+    <string name="error_invalid_phone">Introduce un teléfono válido (mínimo 9 dígitos)</string>
+    <string name="error_short_password">La contraseña debe tener al menos 4 caracteres</string>
+    <string name="error_passwords_mismatch">Las contraseñas no coinciden</string>
+    <string name="error_login_failed">Credenciales incorrectas (prueba alex@piso.com / 1234)</string>
+    <string name="error_email_exists">Este correo ya está registrado</string>
 </resources>

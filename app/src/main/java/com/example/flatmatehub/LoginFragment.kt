@@ -10,6 +10,7 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 
 /**
  * Fragment de inicio de sesión dentro de la pantalla de autenticación.
@@ -26,6 +27,7 @@ class LoginFragment : Fragment() {
      * @param savedInstanceState Estado anterior guardado si lo hubiera.
      * @return La vista ya inflada del login.
      */
+    private val viewModel: LoginViewModel by viewModels()
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -50,23 +52,21 @@ class LoginFragment : Fragment() {
         val btnLogin = view.findViewById<Button>(R.id.btn_login)
         val tvGoRegister = view.findViewById<TextView>(R.id.tv_go_register)
 
-        tvGoRegister.setOnClickListener {
-            parentFragmentManager.beginTransaction()
-                .replace(R.id.fragment_container, RegisterFragment())
-                .addToBackStack(null)
-                .commit()
+        viewModel.emailError.observe(viewLifecycleOwner) { errorResId ->
+            etEmail.error = errorResId?.let { getString(it) }
         }
 
-        btnLogin.setOnClickListener {
-            val email = etEmail.text.toString().trim()
-            val password = etPassword.text.toString().trim()
+        viewModel.passwordError.observe(viewLifecycleOwner) { errorResId ->
+            etPassword.error = errorResId?.let { getString(it) }
+        }
 
-            if (email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(requireContext(), "Rellena correo y contraseña", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
+        viewModel.loginErrorGeneral.observe(viewLifecycleOwner) { errorResId ->
+            errorResId?.let {
+                Toast.makeText(requireContext(), getString(it), Toast.LENGTH_LONG).show()
             }
+        }
 
-            val usuario = FlatmateRepository.iniciarSesion(email, password)
+        viewModel.usuarioAutenticado.observe(viewLifecycleOwner) { usuario ->
             if (usuario != null) {
                 Toast.makeText(requireContext(), "¡Bienvenido, ${usuario.nombre}!", Toast.LENGTH_SHORT).show()
                 val destino = if (FlatmateRepository.pisoActual != null) {
@@ -76,13 +76,20 @@ class LoginFragment : Fragment() {
                 }
                 startActivity(Intent(requireContext(), destino))
                 requireActivity().finish()
-            } else {
-                Toast.makeText(
-                    requireContext(),
-                    "Credenciales incorrectas (prueba alex@piso.com / 1234)",
-                    Toast.LENGTH_LONG
-                ).show()
             }
+        }
+        tvGoRegister.setOnClickListener {
+            parentFragmentManager.beginTransaction()
+                .replace(R.id.fragment_container, RegisterFragment())
+                .addToBackStack(null)
+                .commit()
+        }
+
+        btnLogin.setOnClickListener {
+            viewModel.iniciarSesion(
+                email = etEmail.text.toString(),
+                password = etPassword.text.toString()
+            )
         }
     }
 }
