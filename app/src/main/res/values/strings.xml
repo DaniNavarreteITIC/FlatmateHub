@@ -90,4 +90,7 @@
     <string name="error_passwords_mismatch">Las contraseñas no coinciden</string>
     <string name="error_login_failed">Credenciales incorrectas (prueba alex@piso.com / 1234)</string>
     <string name="error_email_exists">Este correo ya está registrado</string>
+
+    <string name="content_description_search">Buscar tarea o compañero</string>
+    <string name="solo_pendientes">Solo pendientes</string>
 </resources>
