@@ -92,7 +92,7 @@ class CreateItemActivity : AppCompatActivity() {
                 importe = if (tipo == TipoItem.GASTO) 0.0 else null
             )
 
-            FlatmateRepository.items.add(0, nuevo)
+            FlatmateRepository.agregarItem(nuevo)
             Log.d("FlatmateHub", "AÑADIDO: $titulo ($tipo)")
             Toast.makeText(this, "Añadido: $titulo", Toast.LENGTH_SHORT).show()
             finish()
@@ -128,9 +128,12 @@ class CreateItemActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            item.titulo = titulo
-            item.descripcion = etDescripcion.text?.toString()?.trim() ?: ""
-            item.asignadoA = etAsignar.text?.toString()?.trim()?.ifEmpty { item.asignadoA } ?: item.asignadoA
+            FlatmateRepository.actualizarItem(
+                id = item.id,
+                nuevoTitulo = titulo,
+                nuevaDesc = etDescripcion.text?.toString()?.trim() ?: "",
+                nuevoAsignado = etAsignar.text?.toString()?.trim()?.ifEmpty { item.asignadoA } ?: item.asignadoA
+            )
 
             Log.d("FlatmateHub", "MODIFICADO: ${item.titulo}")
             Toast.makeText(this, "Modificado: ${item.titulo}", Toast.LENGTH_SHORT).show()
@@ -142,7 +145,7 @@ class CreateItemActivity : AppCompatActivity() {
                 .setTitle("Eliminar elemento")
                 .setMessage("¿Eliminar '${item.titulo}' de la lista del piso?")
                 .setPositiveButton("Eliminar") { _, _ ->
-                    FlatmateRepository.items.remove(item)
+                    FlatmateRepository.eliminarItemPorId(item.id)
                     Log.d("FlatmateHub", "ELIMINADO: ${item.titulo}")
                     Toast.makeText(this, "Eliminado: ${item.titulo}", Toast.LENGTH_SHORT).show()
                     finish()
