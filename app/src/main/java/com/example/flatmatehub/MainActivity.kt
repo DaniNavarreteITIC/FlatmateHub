@@ -19,6 +19,8 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
 import com.google.android.material.floatingactionbutton.FloatingActionButton
+import androidx.activity.viewModels
+import androidx.appcompat.widget.SearchView
 
 /**
  * Activitat principal de Flatmate Hub després d'iniciar sessió i accedir a un pis.
@@ -32,7 +34,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var homeView: View
     private lateinit var drawerView: View
     private lateinit var adapter: ItemPisoAdapter
-    private var filtroActual: TipoItem? = null // null = Tots
+    private val viewModel: MainViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,8 +43,9 @@ class MainActivity : AppCompatActivity() {
         montarInterfazConDrawer()
         configurarCabeceraUsuario()
         configurarMenuLateral()
-        configurarFiltros()
         configurarRecyclerView()
+        configurarObservadores()
+        configurarFiltros()
 
         // Botó flotant + -> obre la pantalla per crear una tasca o despesa
         homeView.findViewById<FloatingActionButton>(R.id.fab_add_item).setOnClickListener {
@@ -53,7 +56,7 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         configurarCabeceraUsuario()
-        aplicarFiltroYRefrescar()
+        viewModel.recargarDatos()
     }
 
     /**
@@ -130,28 +133,49 @@ class MainActivity : AppCompatActivity() {
             finish()
         }
     }
+    /**
+     * Subscriu l'activitat al [LiveData] de [MainViewModel] per actualitzar
+     * automàticament l'[ItemPisoAdapter] cada vegada que canvien les dades o els filtres.
+     */
+    private fun configurarObservadores() {
+        viewModel.itemsFiltrados.observe(this) { listaActualizada ->
+                adapter.refrescarDatos(listaActualizada)
+        }
+    }
 
     /**
-     * Configura els [Chip] de filtre (Tots, Tasques i Despeses) per actualitzar el criteri
-     * de visualització del llistat principal.
+     * Connecta els [Chip] de categoria, el filtre d'estat pendent i el [SearchView]
+     * amb els mètodes de filtratge del [MainViewModel].
      */
     private fun configurarFiltros() {
         val chipTodos = homeView.findViewById<Chip>(R.id.chip_filter_all)
         val chipTareas = homeView.findViewById<Chip>(R.id.chip_filter_tasks)
         val chipGastos = homeView.findViewById<Chip>(R.id.chip_filter_expenses)
-
+        val chipPendientes = homeView.findViewById<Chip>(R.id.chip_filter_pending)
+        val searchView = homeView.findViewById<SearchView>(R.id.search_view_items)
+        chipPendientes.setOnCheckedChangeListener { _, isChecked ->
+            viewModel.setSoloPendientes(isChecked)
+        }
         chipTodos.setOnClickListener {
-            filtroActual = null
-            aplicarFiltroYRefrescar()
+            viewModel.setFiltroTipo(null)
         }
         chipTareas.setOnClickListener {
-            filtroActual = TipoItem.TAREA
-            aplicarFiltroYRefrescar()
+            viewModel.setFiltroTipo(TipoItem.TAREA)
         }
         chipGastos.setOnClickListener {
-            filtroActual = TipoItem.GASTO
-            aplicarFiltroYRefrescar()
+            viewModel.setFiltroTipo(TipoItem.GASTO)
         }
+        searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+            override fun onQueryTextSubmit(query: String?): Boolean {
+                viewModel.setFiltroTexto(query ?: "")
+                return true
+            }
+
+            override fun onQueryTextChange(newText: String?): Boolean {
+                viewModel.setFiltroTexto(newText ?: "")
+                return true
+            }
+        })
     }
 
     /**
@@ -164,7 +188,7 @@ class MainActivity : AppCompatActivity() {
         rv.layoutManager = LinearLayoutManager(this)
 
         adapter = ItemPisoAdapter(
-            listaVisible = mutableListOf(),
+            listaVisible = emptyList(),
             // Obre CreateItemActivity en mode edició passant l'ID de l'element
             onEditar = { item ->
                 val intent = Intent(this, CreateItemActivity::class.java).apply {
@@ -177,8 +201,7 @@ class MainActivity : AppCompatActivity() {
                     .setTitle("Eliminar ${if (item.tipo == TipoItem.TAREA) "tarea" else "gasto"}")
                     .setMessage("¿Eliminar '${item.titulo}' de la lista del piso?")
                     .setPositiveButton("Eliminar") { _, _ ->
-                        FlatmateRepository.items.remove(item)
-                        aplicarFiltroYRefrescar()
+                        viewModel.eliminarItem(item)
                         Log.d("FlatmateHub", "ELIMINADO: ${item.titulo}")
                         Toast.makeText(this, "Eliminado: ${item.titulo}", Toast.LENGTH_SHORT).show()
                     }
@@ -186,28 +209,14 @@ class MainActivity : AppCompatActivity() {
                     .show()
             },
             onToggleCompletado = { item ->
-                item.completado = !item.completado
-                aplicarFiltroYRefrescar()
-                val estado = if (item.completado) "completado" else "pendiente"
-                Log.d("FlatmateHub", "MODIFICADO estado ($estado): ${item.titulo}")
-                Toast.makeText(this, "${item.titulo} marcado como $estado", Toast.LENGTH_SHORT).show()
+                val nuevoEstado = viewModel.toggleCompletado(item)
+                if (nuevoEstado != null) {
+                    val estado = if (nuevoEstado) "completado" else "pendiente"
+                    Log.d("FlatmateHub", "MODIFICADO estado ($estado): ${item.titulo}")
+                    Toast.makeText(this, "${item.titulo} marcado como $estado", Toast.LENGTH_SHORT).show()
+                }
             }
         )
         rv.adapter = adapter
-        aplicarFiltroYRefrescar()
-    }
-
-    /**
-     * Filtra els elements del pis actiu segons la categoria seleccionada i actualitza
-     * el contingut de l'[ItemPisoAdapter].
-     */
-    private fun aplicarFiltroYRefrescar() {
-        val delPiso = FlatmateRepository.obtenerItemsDelPisoActual()
-        val filtrados = if (filtroActual == null) {
-            delPiso
-        } else {
-            delPiso.filter { it.tipo == filtroActual }.toMutableList()
-        }
-        adapter.refrescarDatos(filtrados)
     }
 }

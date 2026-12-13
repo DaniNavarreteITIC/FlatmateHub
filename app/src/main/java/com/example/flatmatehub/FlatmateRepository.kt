@@ -222,4 +222,48 @@ object FlatmateRepository {
         usuarioActual = null
         pisoActual = null
     }
+    /**
+     * Afegeix una nova tasca o despesa al principi de la llista del repositori.
+     *
+     * @param nuevoItem Element [ItemPiso] que es vol inserir.
+     */
+    fun agregarItem(nuevoItem: ItemPiso) {
+        items.add(0, nuevoItem)
+    }
+    /**
+     * Cerca un element pel seu identificador i n'actualitza les dades editables.
+     *
+     * @param id Identificador únic de l'[ItemPiso] que s'ha de modificar.
+     * @param nuevoTitulo Nou títol de la tasca o despesa.
+     * @param nuevaDesc Nova descripció de l'element.
+     * @param nuevoAsignado Nom del company a qui queda assignat.
+     * @return `true` si l'element existia i s'ha actualitzat, o `false` si no s'ha trobat.
+     */
+    fun actualizarItem(id: Int, nuevoTitulo: String, nuevaDesc: String, nuevoAsignado: String): Boolean {
+        val item = items.find { it.id == id } ?: return false
+        item.titulo = nuevoTitulo
+        item.descripcion = nuevaDesc
+        item.asignadoA = nuevoAsignado
+        return true
+    }
+    /**
+     * Elimina de la llista del repositori l'element que coincideixi amb l'ID indicat.
+     *
+     * @param id Identificador únic de l'[ItemPiso] que es vol esborrar.
+     * @return `true` si s'ha eliminat algun element, o `false` si no existia.
+     */
+    fun eliminarItemPorId(id: Int): Boolean {
+        return items.removeAll { it.id == id }
+    }
+    /**
+     * Inverteix l'estat de completat d'una tasca o despesa cercant-la pel seu ID.
+     *
+     * @param id Identificador únic de l'[ItemPiso] l'estat del qual es vol canviar.
+     * @return L'objecte [ItemPiso] actualitzat, o `null` si no s'ha trobat.
+     */
+    fun toggleCompletadoPorId(id: Int): ItemPiso? {
+        val item = items.find { it.id == id } ?: return null
+        item.completado = !item.completado
+        return item
+    }
 }
