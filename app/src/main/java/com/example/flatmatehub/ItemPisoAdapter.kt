@@ -57,6 +57,13 @@ class ItemPisoAdapter(
                 if (item.tipo == TipoItem.TAREA) android.R.drawable.ic_menu_agenda else android.R.drawable.ic_menu_sort_by_size
             )
 
+            itemView.alpha = if (item.completado) 0.65f else 1.0f
+
+            val tipoTexto = if (item.tipo == TipoItem.TAREA) "Tarea" else "Gasto"
+            val estadoTexto = if (item.completado) "completado" else "pendiente"
+            ivIcono.contentDescription = "$tipoTexto, estado $estadoTexto"
+            btnEliminar.contentDescription = "Eliminar ${item.titulo}"
+
             // Pulsació curta: edita l'element
             itemView.setOnClickListener { onEditar(item) }
 
