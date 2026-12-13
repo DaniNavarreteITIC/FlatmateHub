@@ -2,13 +2,14 @@ package com.example.flatmatehub
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
 
 /**
  * ViewModel de la pantalla principal ([MainActivity]).
  * Separa la lògica de negoci i l'estat del llistat respecte de la interfície d'usuari,
  * aplicant els filtres multicriteri i conservant les dades davant rotacions de pantalla.
  */
-class MainViewModel {
+class MainViewModel : ViewModel() {
     private val _itemsFiltrados = MutableLiveData<List<ItemPiso>>(emptyList())
     /** Llista observable amb els elements del pis actual ja filtrats. */
     val itemsFiltrados: LiveData<List<ItemPiso>> get() = _itemsFiltrados
