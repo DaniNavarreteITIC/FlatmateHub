@@ -140,7 +140,7 @@ class MainActivity : AppCompatActivity() {
      */
     private fun configurarObservadores() {
         viewModel.itemsFiltrados.observe(this) { listaActualizada ->
-                adapter.refrescarDatos(listaActualizada)
+                adapter.refrescarDatos(listaActualizada.toMutableList())
         }
     }
 
@@ -189,7 +189,7 @@ class MainActivity : AppCompatActivity() {
         rv.layoutManager = LinearLayoutManager(this)
 
         adapter = ItemPisoAdapter(
-            listaVisible = emptyList(),
+            listaVisible = mutableListOf(),
             // Obre CreateItemActivity en mode edició passant l'ID de l'element
             onEditar = { item ->
                 val intent = Intent(this, CreateItemActivity::class.java).apply {
